@@ -46,14 +46,19 @@ bytes were re-derived at publication; re-derive any entry with
 - **All four `out-o18-*/proj.btproj` files are byte-identical**
   (hash `fc53554a…`): each of this set's four destinations received exactly the
   project file, with includes rewritten destination-relative, subdirectory
-  segment preserved, order ascending on the written path, the
-  version stamp added, and an empty `<TreeNodesModel/>` appended.
+  segment preserved, order ascending on the resolved absolute path
+  (the written paths' own byte order is not ascending — e.g.
+  `sub/tree-b.xml` sorts before `tree-a.xml` by path string, but the
+  reference resolves each to an absolute target first and sorts by
+  that target), the version stamp added, and an empty
+  `<TreeNodesModel/>` appended.
 - `o18-dupmodel/` — the duplicate-model experiment. `proj.btproj`
   declares the model `X` in its own `TreeNodesModel`; the included
   `tree-x.xml` declares the **byte-identical** entry in its own block
   (one `    <Action ID="X"/>` line in each file, same indentation).
   The reference loaded this silently — no dialog, no warning.
-  `tree-x.xml` is the reference's own **post-save** bytes: the
+  `tree-x.xml` is the reference's own **post-save** bytes (339 B,
+  recorded here, not published elsewhere): the
   duplicate was the entry written exactly once to exactly one entry in the written model
   block (`grep -c 'Action ID="X"'` → 1). The project file was untouched
   by the save and is published as authored.
@@ -65,5 +70,5 @@ bytes were re-derived at publication; re-derive any entry with
   input/output bytes and `PROTOCOL-3.md`.
 - The O-18 input hashes were re-verified after every export (the
   in-place save incident of export #4 and the three in-place export
-  incidents of the `Browse`/`OK` geometry — see PROTOCOL-3.md — were
-  each restored byte-exact against this manifest).
+  incidents of the dialog's button placement — see PROTOCOL-3.md —
+  were each restored byte-exact against this manifest).

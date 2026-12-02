@@ -90,9 +90,13 @@ byte-identical in all four):
 ```
 
 From the input (`dfeafb16…`): the version stamp **added**, the include
-order ascending on the written path (byte order; consistent with the first set's O-4 ascending basenames and the second set's sorted-on-write observation)
-rewritten **destination-relative** — the subdirectory segment
-**preserved** (`sub/tree-b.xml` keeps its `sub/` prefix; nothing is
+order ascending on the **resolved absolute path** (the written paths'
+own byte order is not ascending — e.g. `sub/tree-b.xml` sorts before
+`tree-a.xml` by path string, but the reference resolves each to an
+absolute target first and sorts by that target; consistent with the
+second set's sorted-on-write observation) rewritten
+**destination-relative** — the subdirectory segment **preserved**
+(`sub/tree-b.xml` keeps its `sub/` prefix; nothing is
 basename-flattened) — 4-space indent, and an empty
 `<TreeNodesModel/>` appended. This matches the second set's
 exporter include rule; the new fact is that the copy behavior does

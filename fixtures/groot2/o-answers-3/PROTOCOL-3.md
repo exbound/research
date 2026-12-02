@@ -38,7 +38,7 @@ dialog's Project Path field pre-fills the **input** project's path;
 accepting that pre-fill exports onto the input tree (see
 "Restoration below").
 
-**Dialog observed (verbatim structure, all four exports):**
+**Dialog observed (observed structure, all four exports):**
 
 - Header: the included files are listed; modified files are selected
   for saving (paraphrased)
@@ -57,16 +57,20 @@ before continuing:
 1. **Pre-filled-path exports.** Confirming the export dialog while its
    Project Path field still held the input's own path rewrote
    `in-o18-proj/proj.btproj` **in place** — the reference's canonical
-   rewrite of that file (version stamp added, include order ascending on the written path (coincides with
-   dialog's row order, 4-space indent, empty model block appended),
-   156 → 259 bytes, no tree files written anywhere. This happened
-   three times before the geometry below was measured; the input was
-   restored to `dfeafb16…` each time.
+   rewrite of that file (version stamp added, include order ascending
+   on the resolved absolute path — the written paths' own byte order
+   is not ascending; coincides with the dialog's row order —
+   4-space indent, the model block appended) — recorded at the time
+   as 156 → 259 bytes (the 259-byte written bytes were recorded, not
+   published); no tree files were written anywhere. This happened
+   three times before the dialog observation above was recorded; the
+   input was restored to `dfeafb16…` each time.
 2. **The ticked-save in-place write (export #4).** With `tree-a`
    dirty, the ticked row's save wrote the modified tree **at its
    include path — the source path**: `in-o18-proj/tree-a.xml` was
-   rewritten with the committed port change plus the version stamp,
-   184 → 288 bytes. Restored to `f3009289…`.
+   rewritten with the committed port change plus the version stamp —
+   recorded at the time as 184 → 288 bytes (the 288-byte written
+   bytes were recorded, not published). Restored to `f3009289…`.
 
 The four published `out-o18-*/proj.btproj` files are the
 destination's contents after each export — each directory held
