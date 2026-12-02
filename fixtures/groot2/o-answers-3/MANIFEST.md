@@ -44,7 +44,7 @@ bytes were re-derived at publication; re-derive any entry with
   only. The written tree file was restored to its manifest bytes before
   re-verification, so this set carries the input as authored.
 - **All four `out-o18-*/proj.btproj` files are byte-identical**
-  (hash `fc53554a…`): the destination always receives exactly the
+  (hash `fc53554a…`): each of this set's four destinations received exactly the
   project file, with includes rewritten destination-relative, subdirectory
   segment preserved, order ascending on the written path, the
   version stamp added, and an empty `<TreeNodesModel/>` appended.
