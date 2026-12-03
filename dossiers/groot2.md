@@ -829,3 +829,19 @@ NEEDS-OBSERVATION.)
 2026-11-14 — see the findings above; the result drops G-5 from the open
 list, leaving only the NEEDS-OBSERVATION corners (the V3-mode SUB
 notification parse; the G-6 cap-edge sweep and gate strings).)
+
+### O-answers, fourth set — O-18b: the include-form sweep (2026-11-28)
+
+**No include form triggers copy-and-flatten.** The O-4 project with
+all four include forms (subdirectory, parent-relative, deep-nested,
+absolute), exported unmodified into a fresh directory, produced
+proj.btproj only — as did the no-absolute and no-parent variants and
+the two-include control. The spec's exporter rule for unmodified
+trees is established. The first session's copy-and-flatten is a
+**hypothesis** narrowed to: all-trees-dirty simultaneously, the
+pre-filled destination, or the last-saved association. The written
+includes are destination-relative, subdirectory paths preserved;
+ascending on the written path in three of four outputs (the fourth
+consistent with ascending on the resolved absolute path — a
+hypothesis). See [`groot2-o-answers-4.md`](groot2-o-answers-4.md).
+
