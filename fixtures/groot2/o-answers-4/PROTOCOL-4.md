@@ -1,146 +1,95 @@
-# O-Fixtures-4 — rig protocol (Groot2 reference, O-18b)
+# O-Answers-4 protocol — the include-form sweep (O-18b)
 
-Purpose: isolate which include form in the O-4 project triggers the
-copy-and-flatten export behavior measured in session 1
-(`the first rig session's log (recorded, not published)`) — all four includes flattened
-to basenames and copied next to the written `proj.btproj` — as opposed to
-the project-file-only behavior of the O-18 control
-(`o-fixtures-3`, session 2 era). The three variants differ from the O-4
-source by removing one include form at a time; all other variables are held
-at their O-4 values (unmodified trees, default dialog state, fresh
-destination).
+Publication date: 2026-11-28 (republished 2026-12-03).
 
-**Corrected-tree form** (carried over from PROTOCOL-3.md): no `Action` node
-carries children.
+## Purpose
 
-**Rig mechanics** (carried over from PROTOCOL-3.md; see the referenced rig
-logs for the full rationale):
+Measure whether any include form (subdirectory, parent-relative,
+deep-nested, absolute) triggers the first session's copy-and-flatten
+export behavior, by exporting the same project unmodified with
+successively fewer include forms.
 
-- Export = **project row → floppy icon** ("Choose project path" dialog).
-- Destination set through the **Browse chooser only**: click Browse, type the
-  FULL destination path including the `proj.btproj` name in the chooser's
-  File name field, Return, then OK the export dialog. The export dialog's own
-  Project Path field pre-fills the INPUT project's path — typing into it is
-  silently discarded; never accept the pre-fill.
-- The dialog may be a zombie after OK (stays mapped): Escape it; clicking OK
-  again re-fires the same export.
-- Mouse clicks miss some dialog buttons; **keyboard works**: arrow keys move
-  focus between buttons, Return fires the focused one. Verify focus by
-  screenshot before firing.
-- Dialog rows: record each row verbatim (path or basename, state token:
-  `n/a`, ticked/unticked checkbox, or other) before touching anything.
+## Inputs
 
-## Required rig state (before any export)
+Three self-authored BT.CPP v4-dialect projects, each a minimal
+two-tree set (a Sequence with a Script node and a Sequence with an
+AlwaysSuccess node), differing only in their `proj.btproj` include
+lines:
 
-- Groot2 launched, **idle, no project open, no tree open**, **editor mode**.
-- **Format mode V4** (title bar reads "Groot2 PRO - BT.CPP 4.10").
-- Inputs read-only: hash-verify every input file against MANIFEST.md before
-  and after; never save in place over an input. All writes land in fresh
-  `out-o18b-*` directories.
-- The O-4 source tree `the first set's O-4 fixture tree (` must
-  remain on disk, untouched — `in-original`'s absolute include resolves
-  against its `abs.xml` there. The set-root `o-fixtures-4/outside.xml` (the
-  parent-relative target for `in-original` and `in-no-abs`, per MANIFEST.md)
-  must likewise not be moved.
+| variant | includes |
+|---|---|
+| `in-original` | subdirectory (`sub/tree.xml`), parent-relative (`../outside.xml`), deep-nested (`deep/nest/tree2.xml`), absolute (`/abs/in-o4-paths/abs.xml`) |
+| `in-no-abs` | subdirectory, parent-relative, deep-nested |
+| `in-no-abs-no-parent` | subdirectory, deep-nested |
 
-## Input — three variants of the O-4 project
+The absolute include in `in-original` is published with a neutral
+path; the measurement input held a machine-specific path that resolved
+to a file outside this set. `in-original`'s `abs.xml` and
+`outside.xml` are present on disk but unreferenced (the absolute
+resolve goes elsewhere; `../outside.xml` resolves to the set root).
 
-Each variant is a copy of the O-4 project with its full supporting tree,
-placed under `o-fixtures-4/` so that a parent-relative include resolves to
-the variant's **own** sibling `outside.xml` (copied in). Hashes are in
-MANIFEST.md.
+A control (the third set's O-18 two-include project) was exported
+alongside as a known-behavior check.
 
-### `in-original/` (control; the O-4 project as-is)
+## What was run
 
-- `proj.btproj` — `project_name="O4"`, all four includes:
-  `sub/tree.xml`, `../outside.xml`, `deep/nest/tree2.xml`, and the
-  **absolute** `/abs/in-o4-paths/abs.xml (the input as measured held a machine-specific path; published here neutralised)`
-  (unre-pointed; resolves at its original location).
-- `abs.xml` in-tree, `outside.xml` beside the project, `sub/tree.xml`,
-  `deep/nest/tree2.xml`.
+Four exports, each of an **unmodified** project (nothing opened in
+the canvas, nothing dirtied):
 
-### `in-no-abs/`
+1. The control project exported to `out-o18b-control/`.
+2. `in-original` exported to `out-o18b-original/`.
+3. `in-no-abs` exported to `out-o18b-no-abs/`.
+4. `in-no-abs-no-parent` exported to `out-o18b-no-abs-no-parent/`.
 
-Identical to `in-original/` except the absolute include is **removed** from
-`proj.btproj` (three includes remain). `abs.xml` stays on disk in the same
-relative location, **unreferenced** — this variant does not reference it, so
-the still-original absolute path string never matters here.
+The export used the reference's project-export flow, with the
+destination set through a directory chooser (never the pre-filled
+input path, which if confirmed would overwrite the input).
 
-### `in-no-abs-no-parent/`
+## Recorded results
 
-Identical to `in-original/` except **both** the absolute include and the
-parent-relative `../outside.xml` include are removed from `proj.btproj`
-(two includes remain: `sub/tree.xml`, `deep/nest/tree2.xml`). `abs.xml` and
-`outside.xml` stay on disk beside the project, **unreferenced**.
+Each destination, enumerated:
 
-## Experiment — one export per variant, dialog left at defaults
+```
+out-o18b-control/: proj.btproj
+out-o18b-original/: proj.btproj
+out-o18b-no-abs/: proj.btproj
+out-o18b-no-abs-no-parent/: proj.btproj
+```
 
-For each variant, in the order below, run the same minimal sequence. The
-dialog state is **not** manipulated (the O-18b question is what the default
-state does to each include form, so any deliberate tick/untick would
-confound it): open the project, read and record the dialog verbatim, set the
-destination via Browse, OK, then enumerate and hash everything written.
+**Every destination received exactly one file: `proj.btproj`.** No
+tree file was copied into any destination, referenced or not.
 
-### Step 0 — control: reproduce the known O-18 project-file-only result
+Input hashes re-verified after all four exports: all three variant
+trees and the control project byte-identical to their pre-run state.
 
-- Open `the O-18 control project (from the third set)` (the
-  two-include unmodified project from o-fixtures-3, known to export
-  project-file-only in the session-2 era). **Do not modify anything.**
-- Export with all rows at their default state to a fresh
-  `o-fixtures-4/out-o18b-control/` directory: Browse →
-  `this set out-o18b-control/proj.btproj` → Return →
-  OK.
-- Enumerate everything written (`find` the whole out dir), hash every file,
-  and record the written `proj.btproj`'s include lines verbatim. **Expected:
-  `proj.btproj` only** — if this export also copies trees, the O-18b variants
-  below are measuring a changed Groot2 state and the run must be re-sequenced
-  from a clean launch.
+## What this settles
 
-### Steps 1–3 — the three variants (same procedure)
+The first session's copy-and-flatten (all four trees copied into a
+fresh destination, flattened to basenames) did **not reproduce** on
+the same include-form set under unmodified conditions. The remaining
+hypothesis for what differs: all trees dirty/ticked simultaneously;
+the pre-filled destination; or the last-saved association. What was
+measured that narrows it: the third set's export of a single ticked
+dirty tree to a separate destination also produced project-file-only,
+so a single dirty tree does not trigger it.
 
-For each variant `<name>` in {`original`, `no-abs`, `no-abs-no-parent`}:
+## Written include lines
 
-1. **Open** `o-fixtures-4/in-<name>/proj.btproj` (freshly — close the
-   previous project first if one is open; note any load warnings about
-   missing includes; record whether every listed tree appears in the Trees
-   panel, and which, so a missing reference is observable in the UI).
-   **Do not modify anything.** Screenshot the Trees panel for the record.
-2. **Project row → floppy icon** → read the "Choose project path" dialog
-   **verbatim before touching it**: row count, exact row labels (full path
-   vs. basename), exact state token per row (`n/a`, ticked/unticked, other),
-   any copy-style option, the pre-filled Project Path text. Screenshot.
-3. Set the destination via **Browse** → type
-   `this set out-o18b-<name>/proj.btproj` → Return →
-   OK (Return if the OK button misses under the mouse).
-4. **Enumerate everything written**: `find` the whole
-   `out-o18b-<name>/` tree, hash every file, and record which expected files
-   (project file, `tree.xml`, `outside.xml`, `tree2.xml`, `abs.xml` — where
-   referenced) were or were not written, and in what subdirectory structure
-   (flattened to the destination root vs. subdirectory preserved).
-5. Record the written `proj.btproj`'s include lines **verbatim** (basename-
-   flattened, source-relative preserved, or repointed elsewhere) and whether
-   any unreferenced on-disk files (the leftover `abs.xml`/`outside.xml` in
-   the reduced variants) were copied anyway.
-6. Close the zombie export dialog (Escape).
+Every include in the written `proj.btproj` files is
+**destination-relative**, pointing back at its **resolved source**
+(not at the destination): subdirectory paths preserved; an absolute
+include resolved then re-expressed as a relative path; unreferenced
+files never copied. Each written project file is a Groot2-format
+rewrite (4-space indent, `BTCPP_version="4.10"` stamp, the empty
+`<TreeNodesModel/>` with its comment line appended) regardless of
+input style. The exports are byte-distinct in their repointed
+`path=` values, the number of includes, and their `project_name`
+values.
 
-### Step 4 — post-verification
-
-Re-hash every input file in all three variants against MANIFEST.md and
-confirm the inputs and the O-4 source tree are untouched (no in-place
-writes). Leave the app idle: welcome screen, editor mode, V4, no project.
-
-## Expected answers this rig must settle
-
-1. Which include form triggers copy-and-flatten? The variant in which removing
-   the form makes the export project-file-only is the trigger; the O-4
-   absolute path (`/abs/in-o4-paths/abs.xml`) is the leading
-   candidate because it is the only include that does not resolve inside the
-   project's own directory tree.
-2. In the variants that still copy, do the surviving includes also get
-   flattened to basenames, and is the written `proj.btproj`'s include text
-   rewritten correspondingly (including for an absolute include that no
-   longer exists at the destination)?
-3. Are unreferenced files sitting beside the project ever copied into the
-   destination?
-4. Does `in-original` reproduce session 1's full copy-and-flatten output
-   (five files at the destination root, includes rewritten to basenames)?
+**Include order:** ascending on the written path in
+`out-o18b-control`, `out-o18b-no-abs`, and
+`out-o18b-no-abs-no-parent`. In `out-o18b-original` the `../../`
+include comes last though it sorts first by byte order — the written
+order there is not byte-ascending. The full set is consistent with
+ascending on the resolved absolute path (a hypothesis; the capture
+layout is not published).
