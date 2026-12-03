@@ -38,7 +38,7 @@ dialog's Project Path field pre-fills the **input** project's path;
 accepting that pre-fill exports onto the input tree (see
 "Restoration below").
 
-**Dialog observed (verbatim structure, all four exports):**
+**Dialog observed (observed structure, all four exports):**
 
 - Header: the included files are listed; modified files are selected
   for saving (paraphrased)
@@ -60,7 +60,7 @@ before continuing:
    rewrite of that file (version stamp added, include order ascending on the written path (coincides with
    dialog's row order, 4-space indent, empty model block appended),
    156 → 259 bytes, no tree files written anywhere. This happened
-   three times before the geometry below was measured; the input was
+   three times before the dialog button placement was observed; the input was
    restored to `dfeafb16…` each time.
 2. **The ticked-save in-place write (export #4).** With `tree-a`
    dirty, the ticked row's save wrote the modified tree **at its
