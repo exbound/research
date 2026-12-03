@@ -168,7 +168,9 @@ whose **own** model block declares the **byte-identical** line
   saving it (project-tree panel, per-file Save) rewrote
   `tree-x.xml` to the published post-save bytes (`c1af551b…`,
   339 B): the written model block contains the entry **exactly
-  once** — `grep -c 'Action ID="X"'` on the written file returns 1 —
+  once** (the tree already carried the identical entry before the save, so
+  merge-then-dedup would give the same bytes — what was measured is that
+  the save wrote it once) — `grep -c 'Action ID="X"'` on the written file returns 1 —
   with the port change committed and the version stamp added
   (reference-normalized, 2-space body, same shape as the in-place
   export save above).

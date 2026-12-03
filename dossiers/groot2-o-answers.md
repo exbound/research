@@ -213,6 +213,12 @@ regardless of the export destination directory. The included tree
 files are **copied beside the project**, normalized, every time the
 project is written.
 
+*(2026-11-28: superseded in part by the O-18b include-form sweep in
+[`groot2-o-answers-4.md`](groot2-o-answers-4.md) — the same project
+exported unmodified produced project-file-only for every include form.
+The flattening and copying did not reproduce under unmodified
+conditions; what triggers it is an open question.)*
+
 This **refines and corrects** the G-1 dossier finding ("relative to
 the saved file's own location — bare filename when saved alongside,
 relative path otherwise"): the reference **always** produces a bare
