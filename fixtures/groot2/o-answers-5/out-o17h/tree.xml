@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="3">
+  <BehaviorTree ID="Main">
+    <Sequence>
+      <Alpha a="1"
+             b="2"/>
+      <Beta x="1"/>
+      <Gamma/>
+      <AlwaysSuccess/>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- Description of Node Models (used by Groot) -->
+  <TreeNodesModel>
+    <Action ID="Alpha"
+            editable="true">
+      <input_port name="a"/>
+      <input_port name="b"/>
+    </Action>
+    <Action ID="Beta"
+            editable="true">
+      <input_port name="x"/>
+    </Action>
+    <Action ID="Gamma"
+            editable="true"/>
+  </TreeNodesModel>
+
+</root>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="UnsetPorts">
+    <Sequence>
+      <Sleep/>
+      <Repeat>
+        <AlwaysSuccess/>
+      </Repeat>
+      <RetryUntilSuccessful>
+        <AlwaysFailure/>
+      </RetryUntilSuccessful>
+      <SubTree ID="Second"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

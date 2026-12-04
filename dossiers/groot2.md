@@ -845,3 +845,72 @@ ascending on the written path in three of four outputs (the fourth
 consistent with ascending on the resolved absolute path — a
 hypothesis). See [`groot2-o-answers-4.md`](groot2-o-answers-4.md).
 
+
+### O-answers, fifth set — O-17: the thirteen writer edge cases (2026-12-03)
+
+The fifth session on Groot2 v1.10.0 PRO answered **O-17** — the
+thirteen writer edge questions (a)–(m) of the implementation spec's
+§7 — measured on self-authored BT.CPP v4-dialect inputs (the (h)
+input is v3). The fixture set — thirteen inputs, the reference
+application's own written outputs for each, four
+minimally-corrected copies of the inputs the reference refused to
+load, a quarantine of three pre-filled-destination exports, and a
+full hash manifest — is published at
+[`fixtures/groot2/o-answers-5/`](../fixtures/groot2/o-answers-5/)
+with the capture protocol; the findings record, each answer with its
+file-and-hash evidence, is at
+[`groot2-o-answers-5.md`](groot2-o-answers-5.md).
+
+- **(a) built-in port emission** — the every-declared-port rule
+  **extends to built-ins**; unset built-in ports are written empty
+  (`msec=""`); `_autoremap` is preserved byte-for-byte; the writer
+  adds `BTCPP_version` to the root (2-attribute root wraps).
+- **(b) explicit `<Action ID=…>` form and reserved attributes** —
+  **load refuses**: the element name `Action` is read as an
+  undeclared node type, and the Model Importer offer never
+  converges. The corrected copy's per-file save shows the reserved
+  attributes (`_skipIf`, `_successIf`, `_onSuccess`, `_post`) are
+  preserved byte-for-byte, `name`/port order is respected, and
+  `target` on a `SubTree` is preserved on the node with **no
+  remapping row** created.
+- **(c) non-spec root attributes** — `main_tree_to_execute` is
+  preserved after the stamp; the **unknown** `foo="bar"` is
+  **dropped**.
+- **(d) `<include>` in a tree file** — the include line is
+  **preserved in place** (before the `<BehaviorTree>`, path not
+  rewritten, blank line before the tree body); the included file's
+  content is not inlined.
+- **(e) port `default` and model description** — `default="1"` is
+  **preserved** (written after `name` on the same line); the model's
+  `<description>` is **dropped**.
+- **(f) model selection** — the explicit form is **normalized on
+  write** to the plain element-name form (with the every-declared-port
+  rule applied); the declared `<SubTree ID="Sub"/>` model row does
+  **not** land in the saved tree's block.
+- **(g) one long attribute value** — a tag with exactly one
+  attribute **stays on one line** whatever the value length
+  (~143-char `Script` tag confirmed).
+- **(h) V3 importer defaults and built-in set** — a `<Decorator>`
+  without `ID` is refused at load; the importer creates
+  `<Action ID="…" editable="true">` models with untyped input ports
+  in source order (zero-attribute node → self-closing model);
+  `Decorator`-kind offers default the Type to Decorator with empty
+  ports. The v3 built-in set differs from v4's (no `Sleep` or
+  `Script` under Action). No `BTCPP_version` stamp on v3 saves.
+- **(i) declared model agreeing with a built-in** — refused at open
+  ("The model 'Sleep' is builtin model and can not be
+  overridden"), project still loads, declaration is **dropped**; the
+  written model block is empty.
+- **(j) out-of-order ports and `name`** — the writer **reorders**:
+  `name` first, then ports in **model declaration order**, not
+  source order.
+- **(k) attribute not a port of a declared model** — **load
+  refuses** (verbatim: "Node 'OnlyP' contains port 'extra' in the
+  XML that doesn't match a any of the ports in the model") and the
+  load **aborts**; a non-port attribute can never be written.
+- **(l) model-block sort key for case-differing IDs** — **byte
+  order**, refuting the case-insensitive-stable and source-declaration
+  hypotheses.
+- **(m) `output_port` and `inout_port` rows** — serialized **exactly
+  like `input_port` rows**: element name + `name`, untyped, in
+  declaration order, no extra attributes.

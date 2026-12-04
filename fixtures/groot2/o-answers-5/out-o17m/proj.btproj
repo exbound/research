@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" BTCPP_version="4.10" project_name="O17M">
+    <include path="tree.xml"/>
+    <!-- Description of Node Models (used by Groot) -->
+    <TreeNodesModel>
+        <Action ID="TriPort" editable="true">
+            <input_port name="inn"/>
+            <output_port name="out"/>
+            <inout_port name="mid"/>
+        </Action>
+    </TreeNodesModel>
+</root>
