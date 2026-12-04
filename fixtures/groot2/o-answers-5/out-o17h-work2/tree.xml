@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="3">
+  <BehaviorTree ID="Main">
+    <Sequence>
+      <Alpha a="1" b="2"/>
+      <Beta x="1"/>
+      <Gamma/>
+      <AlwaysSuccess/>
+    </Sequence>
+  </BehaviorTree>
+</root>

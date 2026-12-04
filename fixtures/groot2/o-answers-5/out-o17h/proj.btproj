@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="3" project_name="O17H">
+    <include path="tree.xml"/>
+    <!-- Description of Node Models (used by Groot) -->
+    <TreeNodesModel>
+        <Action ID="Alpha" editable="true">
+            <input_port name="a"/>
+            <input_port name="b"/>
+        </Action>
+        <Action ID="Beta" editable="true">
+            <input_port name="x"/>
+        </Action>
+        <Action ID="Gamma" editable="true"/>
+    </TreeNodesModel>
+</root>
