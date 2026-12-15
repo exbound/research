@@ -187,7 +187,7 @@ asks which modified included files to save, and it has a save /
 file-name table and a single project-path field. The second, third
 and fourth sets' notes record that save-project dialog for O-11,
 O-12, O-18 and O-18b, and those writes, like O-14's in the same
-session as O-11, produced the project file only. The first
+session as O-11, put only the project file in the destination. The first
 session recorded the export dialog, and its export copied and
 flattened the trees, the same behaviour as this set.
 
