@@ -119,6 +119,9 @@ result (a fresh destination, all trees copied, basenames). The
 deciding experiment (O-18b) re-runs the first set's O-4 fixture
 unmodified into a fresh directory, then with the absolute include
 removed, then with the parent-relative include removed.
+*(Answered in
+[`groot2-o-answers-4.md`](groot2-o-answers-4.md): no include form
+triggered it; every variant exported project-file-only.)*
 
 **Answer 5 — the dialog's structure (as observed, all four exports):**
 
@@ -136,7 +139,7 @@ dialog while its Project Path field still held the pre-filled **input**
 path rewrote the input project file in place, with the reference's
 canonical rewrite of that file (stamp added, include order changed, 4-
 space indent, model block appended) — hit three times before the
-Browse/OK button geometry was measured; the input was restored
+Browse/OK button placement was observed; the input was restored
 byte-exact each time and re-verified against the MANIFEST
 (`dfeafb16…`). The Browse and OK buttons' hit areas nearly
 overlap, so clicks aimed at Browse fired OK. The port editor
@@ -164,23 +167,27 @@ whose **own** model block declares the **byte-identical** line
   warning, no error**. The model list showed the entry **once** (two
   byte-identical declarations did not produce two UI entries), and
   the `X` node instantiated in the canvas with no complaint.
-- **A per-file save does not merge the project's declaration into the tree.** Dirtying the tree and
+- **A per-file save writes the entry once.** Dirtying the tree and
   saving it (project-tree panel, per-file Save) rewrote
   `tree-x.xml` to the published post-save bytes (`c1af551b…`,
   339 B): the written model block contains the entry **exactly
-  once** — `grep -c 'Action ID="X"'` on the written file returns 1 —
+  once** (`grep -c 'Action ID="X"'` on the written file returns 1),
   with the port change committed and the version stamp added
   (reference-normalized, 2-space body, same shape as the in-place
-  export save above).
+  export save above). The tree already carried the identical entry
+  before the save, so merging the project's declaration in and then
+  deduplicating would give the same bytes. Whether the save merges
+  is therefore not measured; only that it wrote the entry once.
 - **The project file is untouched by the tree save** —
   `proj.btproj` hash unchanged before and after
   (`55f46f98…`); the project's own declaration survives.
 
 **Combined answer:** a byte-identical duplicate declaration across
 the project and its included trees is a **legal, silent** input; the
-reference merges it to a single model and a per-file save emits the
+reference merges it to a single model on load, and a per-file save emits the
 entry once. A compatible loader must not refuse this input, and a
-compatible writer does not add the project-declared model to the tree file on save.
+compatible writer writes the entry once (whether a save would add a
+project-declared model the tree lacks was not tested).
 
 ---
 
@@ -193,11 +200,15 @@ compatible writer does not add the project-declared model to the tree file on sa
   destination (ascending, subpaths preserved); stamp it; append the
   project-level model list; and for every dirty tree, save it in
   place at its include path.* The file-copy question (what triggers
-  the first session's copy-and-flatten) is **open**, pending O-18b.
+  the first session's copy-and-flatten) is **open**, pending O-18b
+  (since run: see the note below).
 - **Still open from the earlier sets:** O-3 (V3 `TreeNodesModel`
   rule, deferred to the later editing milestone), O-7 (reconnect
-  back-off, non-blocking timing property), and now O-18b (the
-  export file-copy variable).
+  back-off, non-blocking timing property). O-18b has since been
+  answered (next bullet); the copy-and-flatten trigger stays open.
+- **Forward pointer:** O-18b is answered in
+  [`groot2-o-answers-4.md`](groot2-o-answers-4.md). No include form
+  reproduced the copy-and-flatten, so what triggered it is still open.
 
 ---
 
