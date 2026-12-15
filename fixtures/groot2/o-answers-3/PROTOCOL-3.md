@@ -38,7 +38,7 @@ dialog's Project Path field pre-fills the **input** project's path;
 accepting that pre-fill exports onto the input tree (see
 "Restoration below").
 
-**Dialog observed (observed structure, all four exports):**
+**Dialog (observed structure, all four exports):**
 
 - Header: the included files are listed; modified files are selected
   for saving (paraphrased)

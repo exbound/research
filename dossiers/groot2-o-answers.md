@@ -217,7 +217,9 @@ project is written.
 [`groot2-o-answers-4.md`](groot2-o-answers-4.md) — the same project
 exported unmodified produced project-file-only for every include form.
 The flattening and copying did not reproduce under unmodified
-conditions; what triggers it is an open question.)*
+conditions; what triggers it is an open question. The bare-basename
+rule in the next paragraph is superseded with it: those exports wrote
+destination-relative paths back to the source, such as `../`.)*
 
 This **refines and corrects** the G-1 dossier finding ("relative to
 the saved file's own location — bare filename when saved alongside,
