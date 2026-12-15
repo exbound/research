@@ -68,8 +68,12 @@ directory:
 - **Per-file save** = Trees panel → right-click the tree entry →
   *Save as…* → type the full output path (the save dialog's pre-filled
   input path is replaced).
-- **Export** = project row → floppy icon → Browse → type the
-  destination directory → OK.
+- **Export** = project row → floppy icon → Browse → choose the
+  destination directory in the directory chooser → OK. The dialog's
+  *Project Directory* field discards typed edits, so the destination
+  is set through the chooser only. The project row also has a
+  separate export-arrow icon; whether the two icons run different
+  commands is open (O-18c in the dossier).
 
 Inputs are read-only for the whole session; hash-verify every input
 against `MANIFEST.md` before and after.
@@ -90,27 +94,27 @@ against `MANIFEST.md` before and after.
 | (l) | export → `out-o17l/` |
 | (m) | export → `out-o17m/` |
 
-## Load-time refusals (verbatim)
+## Load-time refusals (paraphrased)
 
 - **(b)** Opening `in-o17b-explicit/proj.btproj` triggers the Model
-  Importer dialog: *"We can't find the following Node type in the
-  <TreeNodesModel>."* — the element name `Action` is read as an
+  Importer dialog, which says the node type is missing from the model
+  block (paraphrased): the element name `Action` is read as an
   undeclared node type. Accepting the offer spawns another identical
   offer; the loop never converges, and closing the importer aborts the
   whole project load. The minimally corrected copy deletes only the
   explicit-`<Action>` line.
-- **(h)** Opening `in-o17h-v3/proj.btproj` in V3 mode is refused:
-  *"Error at line 9: When using <Decorator>, the attribute [ID] is
-  mandatory."* The minimally corrected copy #1 changes `<Decorator>`
+- **(h)** Opening `in-o17h-v3/proj.btproj` in V3 mode is refused
+  with an error naming line 9 and saying a `<Decorator>` must carry
+  an `ID` attribute. The minimally corrected copy #1 changes `<Decorator>`
   to `<Decorator ID="X">`; copy #2 removes the Decorator node
   entirely.
 - **(i)** Opening `in-o17i-builtin-model/proj.btproj` is refused
-  with: *"The model 'Sleep' is builtin model and can not be
-  overridden."* — but the project still loads after OK, and the
+  with a dialog saying `Sleep` is a built-in model and cannot be
+  overridden, but the project still loads after OK, and the
   declaration is dropped.
-- **(k)** Opening `in-o17k-extra-attr/proj.btproj` is refused with:
-  *"Node 'OnlyP' contains port 'extra' in the XML that doesn't match
-  a any of the ports in the model"* — and the load **aborts** (the
+- **(k)** Opening `in-o17k-extra-attr/proj.btproj` is refused with
+  a dialog saying node `OnlyP` has an attribute `extra` that matches
+  none of the model's ports, and the load **aborts** (the
   minimally corrected copy strips `extra="x"`).
 
 ## Byte-comparison rule

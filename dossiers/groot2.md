@@ -863,12 +863,14 @@ file-and-hash evidence, is at
 
 - **(a) built-in port emission** — the every-declared-port rule
   **extends to built-ins**; unset built-in ports are written empty
-  (`msec=""`); `_autoremap` is preserved byte-for-byte; the writer
+  (`msec=""`), except that a port declaring a `default` was omitted
+  when unset (see (e)); `_autoremap` is preserved byte-for-byte; the writer
   adds `BTCPP_version` to the root (2-attribute root wraps).
 - **(b) explicit `<Action ID=…>` form and reserved attributes** —
-  **load refuses**: the element name `Action` is read as an
+  **load refuses** when the `ID` names an **undeclared** model (the
+  line also carried `name`): the element name `Action` is read as an
   undeclared node type, and the Model Importer offer never
-  converges. The corrected copy's per-file save shows the reserved
+  converges. Naming a declared model, the form loads (see (f)). The corrected copy's per-file save shows the reserved
   attributes (`_skipIf`, `_successIf`, `_onSuccess`, `_post`) are
   preserved byte-for-byte, `name`/port order is respected, and
   `target` on a `SubTree` is preserved on the node with **no
@@ -882,7 +884,12 @@ file-and-hash evidence, is at
   content is not inlined.
 - **(e) port `default` and model description** — `default="1"` is
   **preserved** (written after `name` on the same line); the model's
-  `<description>` is **dropped**.
+  `<description>` is **dropped**. The export also wrote a
+  normalized tree copy beside the project file, as every export in
+  this set did. The third and fourth sets' exports wrote the
+  project file only; what triggers the copy is open as **O-18c**,
+  and the leading candidate is that the project row's floppy and
+  export-arrow icons run different commands.
 - **(f) model selection** — the explicit form is **normalized on
   write** to the plain element-name form (with the every-declared-port
   rule applied); the declared `<SubTree ID="Sub"/>` model row does
@@ -898,19 +905,20 @@ file-and-hash evidence, is at
   ports. The v3 built-in set differs from v4's (no `Sleep` or
   `Script` under Action). No `BTCPP_version` stamp on v3 saves.
 - **(i) declared model agreeing with a built-in** — refused at open
-  ("The model 'Sleep' is builtin model and can not be
-  overridden"), project still loads, declaration is **dropped**; the
+  (a dialog says the built-in cannot be overridden), project still loads, declaration is **dropped**; the
   written model block is empty.
 - **(j) out-of-order ports and `name`** — the writer **reorders**:
   `name` first, then ports in **model declaration order**, not
   source order.
 - **(k) attribute not a port of a declared model** — **load
-  refuses** (verbatim: "Node 'OnlyP' contains port 'extra' in the
-  XML that doesn't match a any of the ports in the model") and the
-  load **aborts**; a non-port attribute can never be written.
-- **(l) model-block sort key for case-differing IDs** — **byte
-  order**, refuting the case-insensitive-stable and source-declaration
-  hypotheses.
+  refuses** (the dialog says the attribute matches none of the
+  model's ports) and the load **aborts**; a non-port attribute can never be written.
+- **(l) model-block sort key for case-differing IDs** — **narrowed**:
+  the written order matches byte order and refutes source order and a
+  case-insensitive stable sort, but all four IDs fold to one key, so a
+  case-insensitive sort with a byte tie-break is not excluded. Models
+  `a` and `B` would separate them.
 - **(m) `output_port` and `inout_port` rows** — serialized **exactly
   like `input_port` rows**: element name + `name`, untyped, in
-  declaration order, no extra attributes.
+  declaration order, no extra attributes. (Declaration order and
+  grouping by kind coincide in this input.)

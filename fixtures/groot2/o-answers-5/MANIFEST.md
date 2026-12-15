@@ -115,4 +115,6 @@ a single published hash covers each group):
 
 **Every exported project carries the same two files** — a `proj.btproj`
 (project file) and the exported tree copies — so the project's own model
-block and the tree's own (used-models) block are both on disk.
+block and the tree's own (used-models) block are both on disk. The
+third and fourth sets' exports wrote the project file only; why this
+set's copied the trees is open (O-18c in the dossier).

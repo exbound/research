@@ -16,7 +16,9 @@ describing how each measurement was taken. This is the continuation of
 [`groot2-o-answers-4.md`](groot2-o-answers-4.md) (O-18b, the
 include-form sweep).
 
-All thirteen sub-items are **ESTABLISHED**. The findings, in
+Twelve sub-items are **ESTABLISHED** and (l) is **NARROWED**. The
+exports in this set also copied tree files, which the third and
+fourth sets' exports did not; that is opened as O-18c (see (e)). The findings, in
 spec order:
 
 ---
@@ -26,24 +28,30 @@ spec order:
 **Question:** which ports of a built-in node are written, in what
 order, and are unset ones written empty?
 
-**Answer:** the **every-declared-port rule extends to built-ins**.
-Unset built-in ports are written **empty** (`msec=""`,
+**Answer:** the every-declared-port rule extends to built-ins:
+unset built-in ports are written **empty** (`msec=""`,
 `num_cycles=""`, `num_attempts=""`), refuting the §3.2 rule 6
 HYPOTHESIS that built-ins write only source-set ports. `SubTree`
 writes `ID` first and nothing else; `_autoremap="true"` (when in the
 source) is **preserved byte-for-byte** and is not defaulted to
 `true`/dropped; a plain `<SubTree ID="Second"/>` stays a plain line
 (nothing added). No built-in in this fixture emits more than one port,
-so multi-port ordering for built-ins is not exercised.
+so multi-port ordering for built-ins is not exercised. The rule is
+scoped by (e): an unset port **without** a default is written empty,
+but `WithDefaults`, whose only port declares `default="1"`, was
+written bare (`<WithDefaults/>`), so the port with a default was
+omitted.
 
 The writer also **adds** `BTCPP_version="4.10"` to the root tag (two
 attributes → the root tag wraps, one attribute per line) and appends
 an empty `<TreeNodesModel/>` block (with its `<!-- Description of
 Node Models (used by Groot) -->` comment). The tree **order in a per-file
 save is not the source order** — `tree.xml`'s source had `SetPorts`
-first, `Second` last; the written file has `Second` first. The
-order here is not derivable from a simple source-rotation or
-reverse rule; record it as an observation.
+first, `Second` last; the written file has `Second` first. That is
+ascending order by tree ID (`Second` < `SetPorts`), which also fits
+(b) and (f), though there the source was already in that order, so
+only this file separates it from source order. Recorded as an
+observation, not a rule.
 
 **Evidence:**
 - [`out-o17a/tree.xml`](../fixtures/groot2/o-answers-5/out-o17a/tree.xml)
@@ -63,19 +71,25 @@ reserved (`_`-prefixed) attributes — written, dropped, or refused?
 
 **Answer:**
 
-- **Load:** the reference does **not load** the explicit
-  `<Action ID="X" name="n"/>` form. It reads the **element name**
+- **Load:** the reference does **not load** this input's explicit
+  `<Action ID="X" name="n"/>` line, where `X` is **not declared** in
+  any model block (it also carries `name`). It reads the **element name**
   `Action` as an undeclared node type, offers to create a
   zero-port `ID="Action"` model, and the offer **never converges** —
   accepting spawns an identical offer. Closing the importer aborts
   the whole project load. The project loads only after the
   explicit-`<Action>` line is removed (minimally corrected copy).
+  This is not a refusal of the explicit form as such: in (f) the
+  explicit form naming a **declared** model loads and is normalized
+  on write. Which of the two differences (undeclared `ID`, or the
+  `name` attribute) causes the refusal was not separated.
 - **Write** (per-file save of the corrected copy): the reserved
   attributes are **preserved byte-for-byte** — `_skipIf="true"`,
   `_successIf="true"`, `_onSuccess="x=1"`, `_post="y=2"`. The
   `Sleep` node's declared port `msec="1000"` is written **first**,
   then the reserved attributes in source order (`_onSuccess`,
-  `_post`), one per line (three-attribute tag wraps). The
+  `_post`; source order and alphabetical order coincide here, so
+  this input does not separate them), one per line (three-attribute tag wraps). The
   `SubTree`'s remapping attribute `target="x"` is **preserved on
   the node**, and the model block stays `<TreeNodesModel/>` — **no
   remapping row** is created.
@@ -147,6 +161,41 @@ confirming the §3.2 rule 9 description-drop HYPOTHESIS. The
 project-file model block indents four spaces, rows stay on one
 line.
 
+**The export also wrote the tree file, which contradicts O-18 and
+O-18b.** The project was opened and exported with no per-file save
+in between, and the export wrote `proj.btproj` **and** a normalized
+`tree.xml` into `out-o17e/`, with the include rewritten to the bare
+`tree.xml`. The three accidental pre-filled exports wrote the same
+pair. The same happened in (l) and (m), also exported straight after
+opening, and in (f), (i) and (k), where per-file saves came first
+into a different directory. ((h)'s export landed in the directory
+its per-file save had already written, so it does not show this.) O-18 and O-18b, under the same reference and tier, wrote the
+project file only, with includes pointing back at the source.
+Project shape does not explain it: O-14 (second set) had includes
+beside the project file and a project model block like these inputs,
+followed the same per-file-saves-then-export procedure as (f), and
+wrote the project file only. Differences that were **not**
+controlled:
+
+- PROTOCOL-5 describes this set's export as the project row's
+  **floppy** icon, and the rig measured a separate **export-arrow**
+  icon beside it. PROTOCOL-2 describes the earlier exports as the
+  project row's *export control*. These may be two different
+  commands, and this is the leading candidate.
+- The dialog's destination field was labelled *Project Path* in the
+  third set and *Project Directory* in this session, which also
+  suggests two different dialogs.
+- The third set chose the destination in a file chooser, typing a
+  path that ended in `proj.btproj`. This set chose a directory in a
+  chooser titled *Save BehaviorTree Project file*. The fourth set
+  also used a directory chooser and copied nothing, so the chooser
+  alone does not explain it.
+
+What triggers the copy is therefore **open**, as O-18c. It decides
+whether an export copies tree files, so it is the next measurement.
+The deciding run exports the same input through each of the two
+icons in one session, recording each dialog's title and field label.
+
 **Evidence:**
 - [`out-o17e/proj.btproj`](../fixtures/groot2/o-answers-5/out-o17e/proj.btproj)
   `d5d3c389…`
@@ -204,9 +253,10 @@ does v3 mode treat as built-in?
 
 **Answer:**
 
-- **Load refusal:** the original input is **refused** in v3 mode —
-  *"Error at line 9: When using <Decorator>, the attribute [ID] is
-  mandatory."* A `<Decorator>` without `ID` cannot load.
+- **Load refusal:** the original input is **refused** in v3 mode:
+  the error names line 9 and says a `<Decorator>` element must carry
+  an `ID` attribute (paraphrased). A `<Decorator>` without `ID`
+  cannot load.
 - **Importer defaults** (recorded for `Alpha` with two source
   attributes, `Beta` with one, `Gamma` with zero): each becomes an
   `<Action ID="…" editable="true">` model, ports are **untyped
@@ -257,8 +307,9 @@ version-gated).
 **Question:** what happens at open and at save when a declared
 model's `ID` and ports exactly match a built-in?
 
-**Answer:** **at open** the reference refuses with *"The model
-'Sleep' is builtin model and can not be overridden."* — after OK
+**Answer:** **at open** the reference shows a dialog saying the
+model `Sleep` is a built-in and cannot be overridden (paraphrased);
+after OK
 the project **still loads**, but the declaration is **dropped**
 (the Models panel shows `Sleep` as a plain built-in, no pencil
 icon). **At save** neither a declared `Sleep` row nor any other
@@ -299,10 +350,9 @@ The 3-attribute tag wraps one-attribute-per-line:
 **Question:** does the reference refuse a non-port attribute on a
 declared model's node, like the writer under test?
 
-**Answer:** **yes, it refuses at load** — *"Node 'OnlyP' contains
-port 'extra' in the XML that doesn't match a any of the ports in
-the model"* (verbatim, including the double-article typo "a
-any") — and the load **aborts**. A non-port attribute therefore
+**Answer:** **yes, it refuses at load**: the dialog says node
+`OnlyP` has an attribute `extra` in the XML that matches none of the
+model's ports (paraphrased), and the load **aborts**. A non-port attribute therefore
 **can never be written**; `extra` never gains a port row anywhere.
 The minimally corrected copy (with `extra="x"` stripped) loads
 clean and writes `<OnlyP p="1"/>` with the model block holding
@@ -317,17 +367,22 @@ clean and writes `<OnlyP p="1"/>` with the model block holding
   — corrected input (`tree.xml` `7f962d9a…`)
 
 ## O-17 (l) — model-block sort key for case-differing IDs —
-**ESTABLISHED**
+**NARROWED**
 
 **Question:** what order does the written model block use for four
 IDs that differ only in case — source declaration order, byte sort,
 or case-insensitive sort?
 
-**Answer:** **byte order.** The four IDs byte-wise are
-`ABC` (`41 42 43`), `Abc` (`41 62 63`), `aBc` (`61 42 63`),
-`abc` (`61 62 63`), and the written block is in exactly that
-order — refuting both the case-insensitive-stable hypothesis and
-the source-declaration-order hypothesis. The tree's `Sequence` node
+**Answer:** **consistent with byte order; not separated from a
+case-insensitive sort with a byte-order tie-break.** The four IDs
+byte-wise are `ABC` (`41 42 43`), `Abc` (`41 62 63`), `aBc`
+(`61 42 63`), `abc` (`61 62 63`), and the written block is in
+exactly that order. That refutes source declaration order
+(`abc`, `Abc`, `ABC`, `aBc`) and a case-insensitive **stable** sort,
+which would keep that source order. But all four IDs fold to the
+same key, so a case-insensitive sort that breaks ties by bytes gives
+the same block. An input with models `a` and `B` would separate the
+two (byte order puts `B` first). The tree's `Sequence` node
 order (the source order) is untouched — only the **model block** is
 sorted.
 
@@ -348,7 +403,9 @@ with extra attributes or different ordering?
 `name` attribute, untyped, in declaration order, no extra
 attributes, no reordering. The node tag keeps all three source-set
 attributes **in model declaration order**, 3-attribute tag wraps
-one-attribute-per-line.
+one-attribute-per-line. The model declares the ports as input,
+output, inout, so declaration order and grouping by port kind
+coincide here; this input does not separate them.
 
 **Evidence:**
 - [`out-o17m/proj.btproj`](../fixtures/groot2/o-answers-5/out-o17m/proj.btproj)
@@ -361,16 +418,20 @@ one-attribute-per-line.
 
 ## What this closes and what stays open
 
-- **Closes O-17 (a)–(m)**: every declared-port rule, the wrapping
-  rule, the model-block content/order rules, the v3 importer
-  defaults and built-in set, the four refusal cases, and the
-  attribute-reordering behavior are all **ESTABLISHED** with
-  file-and-hash evidence.
+- **Closes O-17 (a)–(k) and (m)**: the declared-port rule (with
+  the default-port exception in (e)), the wrapping rule, the
+  model-block content rules, the v3 importer defaults and built-in
+  set, the refusal cases, and the attribute-reordering behavior are
+  **ESTABLISHED** with file-and-hash evidence. (l), the model-block
+  sort key, is **NARROWED** (see above).
+- **Newly open, O-18c:** what makes an export copy tree files. This
+  set's exports copied them; the third and fourth sets' did not
+  (see (e)).
 - **Still open from the spec:** O-3 (V3 `TreeNodesModel` rule,
   deferred); O-7 (reconnect back-off, non-blocking); the
   first-session copy-and-flatten trigger (see the fourth set).
-- **Forward note:** the explicit-`<Action ID=…>` form (b) is now
-  pinned as a **load-time** divergence — the reference reads the
-  element name as an undeclared node type and loops. Any
-  implementation matching the reference must refuse the same way,
-  not merely refuse it at save time.
+- **Forward note:** an explicit `<Action ID=…>` line naming an
+  **undeclared** model (b) is a **load-time** refusal: the reference
+  reads the element name as an undeclared node type and its importer
+  offer loops. Naming a **declared** model (f), the explicit form
+  loads and is written in the element-name form.
