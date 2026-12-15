@@ -54,8 +54,8 @@ bytes were re-derived at publication; re-derive any entry with
   (one `    <Action ID="X"/>` line in each file, same indentation).
   The reference loaded this silently — no dialog, no warning.
   `tree-x.xml` is the reference's own **post-save** bytes: the
-  duplicate was the entry written exactly once to exactly one entry in the written model
-  block (`grep -c 'Action ID="X"'` → 1). The project file was untouched
+  written model block holds the entry
+  exactly once (`grep -c 'Action ID="X"'` → 1). The project file was untouched
   by the save and is published as authored.
 
 ## What is deliberately not in this set
