@@ -500,7 +500,9 @@ fixture-file evidence:
 - **O-8 (unmodified save) answered — premise overturned:** the
   per-file Save route rewrites the tree file **unconditionally**
   (an unmodified tree is still rewritten to canonical form); the
-  project file is **never** written in place — only by Export.
+  project file is **never** written in place — only by Export
+  (later sets also found a save-project dialog that writes it; see
+  the fifth set's O-18c).
   Ctrl+S is unbound.
 - **O-9 (awkward XML) answered:** the reference is a **normalizing
   writer** — none of the tested lexical properties (quoting,
@@ -534,8 +536,9 @@ hash manifest — is published at
 [`fixtures/groot2/o-answers-2/`](../fixtures/groot2/o-answers-2/)
 with the capture protocol; the findings record — each answer with
 its file-and-hash evidence, the exporter file-copy finding
-(NEEDS-MEASUREMENT — the recorded sessions disagree on it, with
-the first set's O-4 as the counter-example), and the recorded
+(NEEDS-MEASUREMENT at the time — the recorded sessions disagreed on
+it, with the first set's O-4 as the counter-example; answered by the
+fifth set's O-18c: the sessions used two different dialogs), and the recorded
 load-refusal behaviors — is at
 [`groot2-o-answers-2.md`](groot2-o-answers-2.md).
 

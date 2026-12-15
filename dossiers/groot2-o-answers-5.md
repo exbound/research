@@ -194,9 +194,10 @@ flattened the trees, the same behaviour as this set.
 So O-18c is **answered in substance**. Copying is what the export
 command does, by design. Writing the project file only, with
 includes repointed destination-relative, is what saving the project
-to a new path does. What lands in the destination depends on neither
-the include form nor tree state: (l) and (m) were exported straight
-after opening, with nothing edited, and still copied. (Through the
+to a new path does. With clean trees, what lands in the destination
+does not depend on the include form: (l) and (m) were exported
+straight after opening, with nothing edited, and still copied. No
+export-dialog export was taken with a dirty tree. (Through the
 save-project dialog, a dirty tree is additionally saved in place at
 its source, as O-11 and O-18 recorded.) What stays
 open is only which project-row icon opens which dialog. The

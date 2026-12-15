@@ -217,7 +217,7 @@ project is written.
 [`groot2-o-answers-4.md`](groot2-o-answers-4.md) — the same project
 exported unmodified produced project-file-only for every include form.
 The flattening and copying did not reproduce under unmodified
-conditions. The bare-basename rule in the next paragraph was
+conditions. The bare-basename rule in the G-1 paragraph below was
 superseded with it: those exports wrote destination-relative paths
 back to the source, such as `../`.)*
 
@@ -392,7 +392,10 @@ The project-level context menu offers: Rename / Add New File /
 Add File / Upgrade to BT.CPP / Reload / Close — **no Save item**.
 The only project-file write in the reference is the **Export
 Project** flow (choose a directory; writes a new project file +
-copies all includes there). **Ctrl+S is unbound** — pressing it on a
+copies all includes there). *(Later sets also reached a
+save-project dialog that writes the project file only; see the
+fifth set's O-18c in [`groot2-o-answers-5.md`](groot2-o-answers-5.md).)*
+**Ctrl+S is unbound** — pressing it on a
 dirty tree produces no dialog and no disk write.
 
 **Combined O-8 answer:** the reference rewrites a tree file

@@ -46,7 +46,8 @@ unmodified trees.
 *(Corrected by the fifth set's O-18c in
 [`groot2-o-answers-5.md`](groot2-o-answers-5.md): the writes this
 set calls exports went through the reference's **save-project**
-dialog, which writes the project file only. The reference's **export** dialog,
+dialog, which writes only the project file into the destination. The
+reference's **export** dialog,
 used by the first and fifth sessions, copies the included files into
 the destination by design, so the copy-and-flatten is answered.)*
 
