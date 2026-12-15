@@ -184,7 +184,7 @@ whose **own** model block declares the **byte-identical** line
 
 **Combined answer:** a byte-identical duplicate declaration across
 the project and its included trees is a **legal, silent** input; the
-reference merges it to a single model and a per-file save emits the
+reference merges it to a single model on load, and a per-file save emits the
 entry once. A compatible loader must not refuse this input, and a
 compatible writer writes the entry once (whether a save would add a
 project-declared model the tree lacks was not tested).
