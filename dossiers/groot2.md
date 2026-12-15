@@ -837,7 +837,10 @@ all four include forms (subdirectory, parent-relative, deep-nested,
 absolute), exported unmodified into a fresh directory, produced
 proj.btproj only — as did the no-absolute and no-parent variants and
 the two-include control. The spec's exporter rule for unmodified
-trees is established. The first session's copy-and-flatten is a
+trees is established. *(Corrected by the fifth set's O-18c: these
+writes went through the save-project dialog, so this is the rule for
+saving a project to a new path. The export dialog copies the
+included files.)* The first session's copy-and-flatten is a
 **hypothesis** narrowed to: all-trees-dirty simultaneously, the
 pre-filled destination, or the last-saved association. The written
 includes are destination-relative, subdirectory paths preserved;
@@ -885,11 +888,14 @@ file-and-hash evidence, is at
 - **(e) port `default` and model description** — `default="1"` is
   **preserved** (written after `name` on the same line); the model's
   `<description>` is **dropped**. The export also wrote a
-  normalized tree copy beside the project file, as every export in
-  this set did. The third and fourth sets' exports wrote the
-  project file only; what triggers the copy is open as **O-18c**,
-  and the leading candidate is that the project row's floppy and
-  export-arrow icons run different commands.
+  normalized tree copy beside the project file, as did every export
+  in this set whose output can be told apart from a per-file save.
+  **O-18c:** this set used the reference's export dialog, which says
+  it copies the included files; the second to fourth sets' "exports"
+  went through a different save-project dialog, which writes the
+  project file only. That also accounts for the first session's
+  copy-and-flatten. Open: which project-row icon opens which
+  dialog.
 - **(f) model selection** — the explicit form is **normalized on
   write** to the plain element-name form (with the every-declared-port
   rule applied); the declared `<SubTree ID="Sub"/>` model row does

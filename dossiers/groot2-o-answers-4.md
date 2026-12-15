@@ -81,6 +81,10 @@ file's input order.
 
 ### The first session's copy-and-flatten — **HYPOTHESIS**
 
+*(Superseded: the fifth set's O-18c attributes the copy to the
+reference's export dialog, which the first session used and this set
+did not. See the closing section.)*
+
 The first session's O-4 export (all four trees copied into a fresh
 destination, flattened to basenames) did **not reproduce** under
 unmodified conditions on the same include-form set. The remaining
@@ -110,6 +114,13 @@ last-saved-association case.
   copy-and-flatten; the exporter writes project-file-only for
   unmodified trees.
 - **The spec §3.3 rule is established** for unmodified trees.
+  *(Corrected by the fifth set's O-18c in
+  [`groot2-o-answers-5.md`](groot2-o-answers-5.md): these writes went
+  through the reference's save-project dialog, not its export dialog,
+  so the rule is the one for saving a project to a new path. The
+  export dialog copies the included files, which accounts for the
+  first session's copy-and-flatten and refutes the all-trees-dirty
+  hypothesis below.)*
 - **Still open**: the first session's copy-and-flatten trigger (the
   narrowed hypothesis above); O-3 (V3 `TreeNodesModel` rule,
   deferred); O-7 (reconnect back-off, non-blocking).

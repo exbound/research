@@ -18,7 +18,8 @@ include-form sweep).
 
 Twelve sub-items are **ESTABLISHED** and (l) is **NARROWED**. The
 exports in this set also copied tree files, which the third and
-fourth sets' exports did not; that is opened as O-18c (see (e)). The findings, in
+fourth sets' did not, because they went through a different dialog;
+see O-18c under (e). The findings, in
 spec order:
 
 ---
@@ -58,7 +59,7 @@ observation, not a rule.
   `8f6dfedb…` — 2-attr root wraps; `_autoremap` preserved; tree order
   reversed.
 - [`out-o17a/tree2.xml`](../fixtures/groot2/o-answers-5/out-o17a/tree2.xml)
-  `f1f97392…` — **the decider**: `<Sleep/>` → `<Sleep msec="">`;
+  `f1f97392…` — **the decider**: `<Sleep/>` → `<Sleep msec=""/>`;
   `<Repeat>` → `<Repeat num_cycles="">`;
   `<RetryUntilSuccessful>` →
   `<RetryUntilSuccessful num_attempts="">`.
@@ -161,40 +162,46 @@ confirming the §3.2 rule 9 description-drop HYPOTHESIS. The
 project-file model block indents four spaces, rows stay on one
 line.
 
-**The export also wrote the tree file, which contradicts O-18 and
-O-18b.** The project was opened and exported with no per-file save
-in between, and the export wrote `proj.btproj` **and** a normalized
-`tree.xml` into `out-o17e/`, with the include rewritten to the bare
-`tree.xml`. The three accidental pre-filled exports wrote the same
-pair. The same happened in (l) and (m), also exported straight after
-opening, and in (f), (i) and (k), where per-file saves came first
-into a different directory. ((h)'s export landed in the directory
-its per-file save had already written, so it does not show this.) O-18 and O-18b, under the same reference and tier, wrote the
-project file only, with includes pointing back at the source.
-Project shape does not explain it: O-14 (second set) had includes
-beside the project file and a project model block like these inputs,
-followed the same per-file-saves-then-export procedure as (f), and
-wrote the project file only. Differences that were **not**
-controlled:
+**The export also wrote the tree file, through a different dialog
+from O-18 and O-18b.** The project was opened and exported with no
+per-file save in between, and the export wrote `proj.btproj` **and**
+a normalized `tree.xml` into `out-o17e/`. The include stayed the bare
+`tree.xml`, now naming the copy beside it, where O-14's export had
+repointed its includes back at the source (`../out-o14/tree.xml`).
+The three accidental pre-filled exports wrote the same pair. The
+same happened in (l) and (m), also exported straight after opening,
+and in (f), (i) and (k), where per-file saves came first into a
+different directory. ((h)'s export landed in the directory its
+per-file save had already written, so it cannot show this.)
 
-- PROTOCOL-5 describes this set's export as the project row's
-  **floppy** icon, and the rig measured a separate **export-arrow**
-  icon beside it. PROTOCOL-2 describes the earlier exports as the
-  project row's *export control*. These may be two different
-  commands, and this is the leading candidate.
-- The dialog's destination field was labelled *Project Path* in the
-  third set and *Project Directory* in this session, which also
-  suggests two different dialogs.
-- The third set chose the destination in a file chooser, typing a
-  path that ended in `proj.btproj`. This set chose a directory in a
-  chooser titled *Save BehaviorTree Project file*. The fourth set
-  also used a directory chooser and copied nothing, so the chooser
-  alone does not explain it.
+The dialog explains it. This session's dialog is an **export**
+dialog: its header says that exporting creates a new project file
+and saves a copy of each included file into the chosen directory,
+overwriting files of the same name. It has a two-column table of
+exported name and source file (the exported name is editable), a
+project-directory field, a project-name field and an option to open
+the exported project. The dialog the second, third and fourth sets
+recorded is a different one, a **save-project** dialog: its header
+asks which modified included files to save, and it has a save /
+file-name table and a single project-path field. The second, third
+and fourth sets' notes record that save-project dialog for O-11,
+O-12, O-18 and O-18b, and those writes, like O-14's in the same
+session as O-11, produced the project file only. The first
+session recorded the export dialog, and its export copied and
+flattened the trees, the same behaviour as this set.
 
-What triggers the copy is therefore **open**, as O-18c. It decides
-whether an export copies tree files, so it is the next measurement.
-The deciding run exports the same input through each of the two
-icons in one session, recording each dialog's title and field label.
+So O-18c is **answered in substance**. Copying is what the export
+command does, by design. Writing the project file only, with
+includes repointed destination-relative, is what saving the project
+to a new path does. Neither depends on the include form or on
+whether the trees were dirty: (l) and (m) were clean. What stays
+open is only which project-row icon opens which dialog. The
+sessions' notes disagree: the second to fourth sets record the
+save-project dialog from the icon they call the floppy, and the
+first session records the export dialog from the icon it calls the
+floppy, at a different position. This session's note does not
+record which icon opened the dialog that was used. One labelled
+click per icon settles it.
 
 **Evidence:**
 - [`out-o17e/proj.btproj`](../fixtures/groot2/o-answers-5/out-o17e/proj.btproj)
@@ -424,14 +431,20 @@ coincide here; this input does not separate them.
   set, the refusal cases, and the attribute-reordering behavior are
   **ESTABLISHED** with file-and-hash evidence. (l), the model-block
   sort key, is **NARROWED** (see above).
-- **Newly open, O-18c:** what makes an export copy tree files. This
-  set's exports copied them; the third and fourth sets' did not
-  (see (e)).
+- **O-18c, answered in substance:** the export dialog copies the
+  included files beside the new project file, by design; the
+  save-project dialog used in the second to fourth sets writes the
+  project file only. This also accounts for the first session's
+  copy-and-flatten, which went through the export dialog, and it
+  refutes the fourth set's all-trees-dirty hypothesis, since (l) and
+  (m) were clean. Still open: which project-row icon opens which
+  dialog (see (e)).
 - **Still open from the spec:** O-3 (V3 `TreeNodesModel` rule,
-  deferred); O-7 (reconnect back-off, non-blocking); the
-  first-session copy-and-flatten trigger (see the fourth set).
-- **Forward note:** an explicit `<Action ID=…>` line naming an
-  **undeclared** model (b) is a **load-time** refusal: the reference
+  deferred); O-7 (reconnect back-off, non-blocking).
+- **Forward note:** the explicit `<Action ID=…>` line in (b), naming
+  an **undeclared** model and also carrying `name`, is a
+  **load-time** refusal (which of the two causes it was not
+  separated): the reference
   reads the element name as an undeclared node type and its importer
   offer loops. Naming a **declared** model (f), the explicit form
   loads and is written in the element-name form.

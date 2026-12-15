@@ -68,12 +68,14 @@ directory:
 - **Per-file save** = Trees panel → right-click the tree entry →
   *Save as…* → type the full output path (the save dialog's pre-filled
   input path is replaced).
-- **Export** = project row → floppy icon → Browse → choose the
-  destination directory in the directory chooser → OK. The dialog's
-  *Project Directory* field discards typed edits, so the destination
-  is set through the chooser only. The project row also has a
-  separate export-arrow icon; whether the two icons run different
-  commands is open (O-18c in the dossier).
+- **Export** = a project-row icon → the export dialog → Browse →
+  choose the destination directory in the directory chooser → OK.
+  This is the export dialog, which copies the included files beside
+  the new project file; the second to fourth sets went through a
+  different, save-project dialog (O-18c in the dossier). The session
+  notes do not record which of the row's icons opened it. The
+  dialog's directory field discards typed edits, so the destination
+  is set through the chooser only.
 
 Inputs are read-only for the whole session; hash-verify every input
 against `MANIFEST.md` before and after.
@@ -87,7 +89,7 @@ against `MANIFEST.md` before and after.
 | (e) | export → `out-o17e/` (three accidental pre-filled exports quarantined to `out-o17e-accidental/`) |
 | (f) | per-file save both trees → `out-o17f-tree/`; export → `out-o17f/` |
 | (g) | per-file save → `out-o17g/` |
-| (h) | (V3 mode) per-file save → `out-o17h/`; corrected copies `out-o17h-work/`, `out-o17h-work2/` |
+| (h) | (V3 mode) per-file save → `out-o17h/`; export, which landed in the same `out-o17h/`; corrected copies `out-o17h-work/`, `out-o17h-work2/` |
 | (i) | per-file save → `out-o17i/`; export → `out-o17i-export/` |
 | (j) | per-file save → `out-o17j/` |
 | (k) | (load refused — see dossier) minimally-corrected copy `out-o17k-work/`; per-file save → `out-o17k/`; export → `out-o17k-export/` |
