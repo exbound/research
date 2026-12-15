@@ -23,6 +23,13 @@ behavior measured alongside it.
 
 ## O-18 — the export dialog's Save column: **ESTABLISHED**; the file-copy question: **OPEN**
 
+*(Corrected by the fifth set's O-18c in
+[`groot2-o-answers-5.md`](groot2-o-answers-5.md): the dialog this
+set calls the export dialog is the reference's **save-project**
+dialog, which writes the project file only. The reference's **export** dialog,
+used by the first and fifth sessions, copies the included files into
+the destination by design, so the copy-and-flatten is answered.)*
+
 **Question** (spec §3.3; carried open by the second set): the two
 prior recorded sessions disagree on what a project export writes —
 one copied all trees into the destination, the other wrote only the
@@ -205,10 +212,14 @@ project-declared model the tree lacks was not tested).
 - **Still open from the earlier sets:** O-3 (V3 `TreeNodesModel`
   rule, deferred to the later editing milestone), O-7 (reconnect
   back-off, non-blocking timing property). O-18b has since been
-  answered (next bullet); the copy-and-flatten trigger stays open.
+  answered (next bullet), and the copy-and-flatten by the fifth
+  set's O-18c.
 - **Forward pointer:** O-18b is answered in
   [`groot2-o-answers-4.md`](groot2-o-answers-4.md). No include form
-  reproduced the copy-and-flatten, so what triggered it is still open.
+  reproduced the copy-and-flatten. The fifth set's O-18c
+  ([`groot2-o-answers-5.md`](groot2-o-answers-5.md)) answers it: the
+  copy is the export dialog's, and this set used the save-project
+  dialog.
 
 ---
 

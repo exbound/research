@@ -39,8 +39,16 @@ The spec §3.3 rule for unmodified trees is therefore:
 *write the project file; rewrite each include destination-relative,
 pointing back at its resolved source, subdirectory paths preserved;
 an absolute include is re-expressed as a relative path (resolved,
-then rewritten); stamp it; append the project-level model list.* No
-copy-and-flatten operation exists for unmodified trees.
+then rewritten); stamp it; append the project-level model list.*
+Through the dialog this set used, no copy-and-flatten happened for
+unmodified trees.
+
+*(Corrected by the fifth set's O-18c in
+[`groot2-o-answers-5.md`](groot2-o-answers-5.md): the writes this
+set calls exports went through the reference's **save-project**
+dialog, which writes the project file only. The reference's **export** dialog,
+used by the first and fifth sessions, copies the included files into
+the destination by design, so the copy-and-flatten is answered.)*
 
 ### What was measured
 
@@ -91,8 +99,9 @@ unmodified conditions on the same include-form set. The remaining
 hypothesis for what differs:
 
 - **all trees dirty/ticked simultaneously** (the third set's export
-  with a single ticked tree produced project-file-only; the first
-  session had modified multiple trees);
+  with a single ticked tree produced project-file-only; this premise
+  that the first session had modified multiple trees is not borne
+  out by its record, where O-4 was loaded and exported unedited);
 - the **pre-filled destination** (the first session's export may have
   used the input's own directory as the destination — the O-4
   in-place repeat did);
@@ -111,8 +120,8 @@ last-saved-association case.
 ## What this closes and what stays open
 
 - **Closes the O-18b question**: no include form triggers
-  copy-and-flatten; the exporter writes project-file-only for
-  unmodified trees.
+  copy-and-flatten; the dialog this set used writes the project file
+  only for unmodified trees.
 - **The spec §3.3 rule is established** for unmodified trees.
   *(Corrected by the fifth set's O-18c in
   [`groot2-o-answers-5.md`](groot2-o-answers-5.md): these writes went
@@ -120,11 +129,10 @@ last-saved-association case.
   so the rule is the one for saving a project to a new path. The
   export dialog copies the included files, which accounts for the
   first session's copy-and-flatten and refutes the all-trees-dirty
-  hypothesis below.)*
-- **Still open**: the first session's copy-and-flatten trigger (the
-  narrowed hypothesis above); O-3 (V3 `TreeNodesModel` rule,
+  hypothesis above.)*
+- **Still open**: O-3 (V3 `TreeNodesModel` rule,
   deferred); O-7 (reconnect back-off, non-blocking).
 - **Forward note on the first set** ([`groot2-o-answers.md`](groot2-o-answers.md)):
   O-4's in-place export (into the project's own directory) also
-  produced flattened basenames — now attributed to the same
-  dirty-state or destination hypothesis, not to the include forms.
+  produced flattened basenames. That is the export dialog's
+  behaviour (fifth set, O-18c), not the include forms.

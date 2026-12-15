@@ -217,9 +217,17 @@ project is written.
 [`groot2-o-answers-4.md`](groot2-o-answers-4.md) — the same project
 exported unmodified produced project-file-only for every include form.
 The flattening and copying did not reproduce under unmodified
-conditions; what triggers it is an open question. The bare-basename
-rule in the next paragraph is superseded with it: those exports wrote
-destination-relative paths back to the source, such as `../`.)*
+conditions. The bare-basename rule in the next paragraph was
+superseded with it: those exports wrote destination-relative paths
+back to the source, such as `../`.)*
+
+*(Later corrected by the fifth set's O-18c in
+[`groot2-o-answers-5.md`](groot2-o-answers-5.md): the fourth set's
+writes went through the reference's save-project dialog, and this
+set's O-4 went through its export dialog, which copies the included
+files by design. For the export dialog, this section's copy and
+bare-basename result stands; destination-relative paths are the
+save-project dialog's.)*
 
 This **refines and corrects** the G-1 dossier finding ("relative to
 the saved file's own location — bare filename when saved alongside,

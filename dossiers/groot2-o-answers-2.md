@@ -414,6 +414,13 @@ rows ticked versus unticked — would settle it. **Until then the
 exporter rule does not unblock the spec's project-write section
 (§3.3)** beyond the path-rewriting behavior above.
 
+*(Corrected by the fifth set's O-18c in
+[`groot2-o-answers-5.md`](groot2-o-answers-5.md): this set's
+exports went through the reference's **save-project**
+dialog, which writes the project file only. The reference's **export** dialog,
+used by the first and fifth sessions, copies the included files into
+the destination by design, so the copy-and-flatten is answered.)*
+
 ---
 
 ## Additional recorded behaviors (all from reference dialogs at load)

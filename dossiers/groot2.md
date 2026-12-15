@@ -573,6 +573,10 @@ with the capture protocol; the findings record is at
   question** (the sessions differ at least in the include
   forms — parent-relative, absolute, deep subdirectory — with dirty
   state and the pre-filled destination as additional candidates).
+  *(Answered by the fifth set's O-18c: this set's writes went
+  through the reference's save-project dialog, which this summary
+  calls the export dialog; the first set's O-4 went through the
+  export dialog, which copies the included files.)*
 - **Duplicate model declarations are legal and silent.** A project
   and an included tree whose model blocks carry the **byte-identical**
   entry load with no dialog or warning; the entry shows once in the
@@ -840,9 +844,8 @@ the two-include control. The spec's exporter rule for unmodified
 trees is established. *(Corrected by the fifth set's O-18c: these
 writes went through the save-project dialog, so this is the rule for
 saving a project to a new path. The export dialog copies the
-included files.)* The first session's copy-and-flatten is a
-**hypothesis** narrowed to: all-trees-dirty simultaneously, the
-pre-filled destination, or the last-saved association. The written
+included files, which answers the first session's copy-and-flatten,
+listed here at the time as a hypothesis.)* The written
 includes are destination-relative, subdirectory paths preserved;
 ascending on the written path in three of four outputs (the fourth
 consistent with ascending on the resolved absolute path — a

@@ -17,7 +17,7 @@ describing how each measurement was taken. This is the continuation of
 include-form sweep).
 
 Twelve sub-items are **ESTABLISHED** and (l) is **NARROWED**. The
-exports in this set also copied tree files, which the third and
+exports in this set also copied tree files, which the second to
 fourth sets' did not, because they went through a different dialog;
 see O-18c under (e). The findings, in
 spec order:
@@ -166,8 +166,9 @@ line.
 from O-18 and O-18b.** The project was opened and exported with no
 per-file save in between, and the export wrote `proj.btproj` **and**
 a normalized `tree.xml` into `out-o17e/`. The include stayed the bare
-`tree.xml`, now naming the copy beside it, where O-14's export had
-repointed its includes back at the source (`../out-o14/tree.xml`).
+`tree.xml`, now naming the copy beside it, where O-18's
+save-project writes repointed their includes back at the source
+(`../in-o18-proj/tree-a.xml`).
 The three accidental pre-filled exports wrote the same pair. The
 same happened in (l) and (m), also exported straight after opening,
 and in (f), (i) and (k), where per-file saves came first into a
@@ -193,8 +194,11 @@ flattened the trees, the same behaviour as this set.
 So O-18c is **answered in substance**. Copying is what the export
 command does, by design. Writing the project file only, with
 includes repointed destination-relative, is what saving the project
-to a new path does. Neither depends on the include form or on
-whether the trees were dirty: (l) and (m) were clean. What stays
+to a new path does. What lands in the destination depends on neither
+the include form nor tree state: (l) and (m) were exported straight
+after opening, with nothing edited, and still copied. (Through the
+save-project dialog, a dirty tree is additionally saved in place at
+its source, as O-11 and O-18 recorded.) What stays
 open is only which project-row icon opens which dialog. The
 sessions' notes disagree: the second to fourth sets record the
 save-project dialog from the icon they call the floppy, and the
