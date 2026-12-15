@@ -55,7 +55,8 @@ bytes were re-derived at publication; re-derive any entry with
   The reference loaded this silently — no dialog, no warning.
   `tree-x.xml` is the reference's own **post-save** bytes: the
   written model block holds the entry
-  exactly once (`grep -c 'Action ID="X"'` → 1). The project file was untouched
+  exactly once (`grep -c 'Action ID="X"'` → 1). The pre-save
+  `tree-x.xml` was recorded, not published. The project file was untouched
   by the save and is published as authored.
 
 ## What is deliberately not in this set

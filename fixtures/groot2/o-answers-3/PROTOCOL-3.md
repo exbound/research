@@ -57,8 +57,8 @@ before continuing:
 1. **Pre-filled-path exports.** Confirming the export dialog while its
    Project Path field still held the input's own path rewrote
    `in-o18-proj/proj.btproj` **in place** — the reference's canonical
-   rewrite of that file (version stamp added, include order ascending on the written path (coincides with
-   dialog's row order, 4-space indent, empty model block appended),
+   rewrite of that file (version stamp added, include order ascending on the written path (which coincides with the
+   dialog's row order), 4-space indent, empty model block appended),
    156 → 259 bytes, no tree files written anywhere. This happened
    three times before the dialog button placement was observed; the input was
    restored to `dfeafb16…` each time.
@@ -66,7 +66,8 @@ before continuing:
    dirty, the ticked row's save wrote the modified tree **at its
    include path — the source path**: `in-o18-proj/tree-a.xml` was
    rewritten with the committed port change plus the version stamp,
-   184 → 288 bytes. Restored to `f3009289…`.
+   184 → 288 bytes. Restored to `f3009289…`. These 288 bytes were
+   recorded, not published.
 
 The four published `out-o18-*/proj.btproj` files are the
 destination's contents after each export — each directory held

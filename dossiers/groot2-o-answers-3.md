@@ -119,6 +119,9 @@ result (a fresh destination, all trees copied, basenames). The
 deciding experiment (O-18b) re-runs the first set's O-4 fixture
 unmodified into a fresh directory, then with the absolute include
 removed, then with the parent-relative include removed.
+*(Answered in
+[`groot2-o-answers-4.md`](groot2-o-answers-4.md): no include form
+triggered it; every variant exported project-file-only.)*
 
 **Answer 5 — the dialog's structure (as observed, all four exports):**
 
@@ -195,11 +198,15 @@ compatible writer does not add the project-declared model to the tree file on sa
   destination (ascending, subpaths preserved); stamp it; append the
   project-level model list; and for every dirty tree, save it in
   place at its include path.* The file-copy question (what triggers
-  the first session's copy-and-flatten) is **open**, pending O-18b.
+  the first session's copy-and-flatten) is **open**, pending O-18b
+  (since run: see the note below).
 - **Still open from the earlier sets:** O-3 (V3 `TreeNodesModel`
   rule, deferred to the later editing milestone), O-7 (reconnect
   back-off, non-blocking timing property), and now O-18b (the
   export file-copy variable).
+- **Forward pointer:** O-18b is answered in
+  [`groot2-o-answers-4.md`](groot2-o-answers-4.md). No include form
+  reproduced the copy-and-flatten, so what triggered it is still open.
 
 ---
 
