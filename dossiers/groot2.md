@@ -484,6 +484,9 @@ fixture-file evidence:
 - **O-4 (include rewriting) answered:** every include is **always**
   flattened to its bare basename, destination-independent — refining
   the G-1 finding, which had only seen same-directory includes.
+  *(This is the export dialog's behaviour; the save-project dialog
+  repoints includes destination-relative instead. See the fifth
+  set's O-18c.)*
 - **O-5 (single-tree save-as) answered:** a standalone tree saves as a
   **bare tree file** (filename preserved, BehaviorTree ID preserved,
   no project wrapper) — the "wrapper" behavior of G-1 applied to
@@ -898,8 +901,8 @@ file-and-hash evidence, is at
   in this set whose output can be told apart from a per-file save.
   **O-18c:** this set used the reference's export dialog, which says
   it copies the included files; the second to fourth sets' "exports"
-  went through a different save-project dialog, which writes the
-  project file only. That also accounts for the first session's
+  went through a different save-project dialog, which writes only
+  the project file into the destination. That also accounts for the first session's
   copy-and-flatten. Open: which project-row icon opens which
   dialog.
 - **(f) model selection** — the explicit form is **normalized on

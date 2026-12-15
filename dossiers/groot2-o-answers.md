@@ -393,7 +393,8 @@ Add File / Upgrade to BT.CPP / Reload / Close — **no Save item**.
 The only project-file write in the reference is the **Export
 Project** flow (choose a directory; writes a new project file +
 copies all includes there). *(Later sets also reached a
-save-project dialog that writes the project file only; see the
+save-project dialog that writes only the project file into the
+destination; see the
 fifth set's O-18c in [`groot2-o-answers-5.md`](groot2-o-answers-5.md).)*
 **Ctrl+S is unbound** — pressing it on a
 dirty tree produces no dialog and no disk write.
@@ -402,7 +403,8 @@ dirty tree produces no dialog and no disk write.
 **unconditionally** on the per-file Save route — an unmodified tree
 is rewritten to its canonical form; it is **not** left untouched.
 The project file is **never** written in place; it is only ever
-produced by Export. This **overturns the "only when modified"
+produced by Export *(or, as later sets found, by the save-project
+dialog; see the fifth set's O-18c)*. This **overturns the "only when modified"
 premise** for the per-file Save route (the G-1 finding, which was
 measured through the export/save-as route where a content change is
 still the trigger for rewriting an include's *content* — but the

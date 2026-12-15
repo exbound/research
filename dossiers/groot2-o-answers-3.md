@@ -127,9 +127,11 @@ result (a fresh destination, all trees copied, basenames). The
 deciding experiment (O-18b) re-runs the first set's O-4 fixture
 unmodified into a fresh directory, then with the absolute include
 removed, then with the parent-relative include removed.
-*(Answered in
-[`groot2-o-answers-4.md`](groot2-o-answers-4.md): no include form
-triggered it; every variant exported project-file-only.)*
+*(O-18b, run in
+[`groot2-o-answers-4.md`](groot2-o-answers-4.md), ruled out the
+include forms: every variant wrote the project file only. The copy
+itself is answered by the fifth set's O-18c: it is the export
+dialog's behaviour, and this set used the save-project dialog.)*
 
 **Answer 5 — the dialog's structure (as observed, all four exports):**
 

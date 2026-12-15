@@ -113,7 +113,8 @@ Input: `in-o11-collide/` (as-authored; `b/tree.xml` refused — an
 [`out-o11/proj.btproj`](../fixtures/groot2/o-answers-2/out-o11/proj.btproj)
 (hash `3ef5f163…`).
 
-**A basename collision is not possible through the export flow.**
+**A basename collision is not possible through the export flow**
+(the save-project dialog; see the O-18c note below).
 Measured across three exports (both trees unmodified; the `TreeA`
 node modified in-canvas; and with `a/`/`b/` subdirectories
 **pre-created** in the destination):
@@ -413,8 +414,9 @@ across a project close/open within one reference session). What
 differs is whether copies are written at all.
 
 **Candidate variables (unmeasured):** the export dialog's **per-row
-tick state** (this session's rows were not ticked); whether the trees had been **opened or modified** before
-the export; and the dialog's **pre-filled destination**. O-4 stands
+tick state** (only the modified row in O-11's second export was
+ticked, and that tree was saved in place); whether the trees had
+been **opened or modified** before the export; and the dialog's **pre-filled destination**. O-4 stands
 as the counter-example; a controlled measurement — same project,
 rows ticked versus unticked — would settle it. **Until then the
 exporter rule does not unblock the spec's project-write section

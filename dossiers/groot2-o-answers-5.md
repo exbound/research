@@ -192,12 +192,14 @@ session recorded the export dialog, and its export copied and
 flattened the trees, the same behaviour as this set.
 
 So O-18c is **answered in substance**. Copying is what the export
-command does, by design. Writing the project file only, with
-includes repointed destination-relative, is what saving the project
-to a new path does. With clean trees, what lands in the destination
-does not depend on the include form: (l) and (m) were exported
-straight after opening, with nothing edited, and still copied. No
-export-dialog export was taken with a dirty tree. (Through the
+command does, by design. Writing only the project file into the
+destination, with includes repointed destination-relative, is what
+saving the project to a new path does. Clean trees are copied: (l)
+and (m) were exported straight after opening, with nothing edited.
+The include form does not stop the copy either: the first session's
+O-4 project, with four include forms, was loaded and exported with
+no edit recorded and had all four trees copied. No export-dialog
+export was taken after an edit. (Through the
 save-project dialog, a dirty tree is additionally saved in place at
 its source, as O-11 and O-18 recorded.) What stays
 open is only which project-row icon opens which dialog. The
@@ -438,8 +440,8 @@ coincide here; this input does not separate them.
   sort key, is **NARROWED** (see above).
 - **O-18c, answered in substance:** the export dialog copies the
   included files beside the new project file, by design; the
-  save-project dialog used in the second to fourth sets writes the
-  project file only. This also accounts for the first session's
+  save-project dialog used in the second to fourth sets writes only
+  the project file into the destination. This also accounts for the first session's
   copy-and-flatten, which went through the export dialog, and it
   refutes the fourth set's all-trees-dirty hypothesis, since (l) and
   (m) were clean. Still open: which project-row icon opens which
