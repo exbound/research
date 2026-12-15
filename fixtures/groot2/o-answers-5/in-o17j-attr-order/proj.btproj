@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" project_name="O17J">
+  <include path="tree.xml"/>
+  <TreeNodesModel>
+    <Action ID="PQ" editable="true">
+      <input_port name="p"/>
+      <input_port name="q"/>
+    </Action>
+  </TreeNodesModel>
+</root>

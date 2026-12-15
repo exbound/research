@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="Main">
+    <Sequence>
+      <AlwaysSuccess _skipIf="true"/>
+      <AlwaysFailure _successIf="true"/>
+      <Sleep _onSuccess="x=1" _post="y=2" msec="1000"/>
+      <SubTree ID="Second" target="x"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Second">
+    <AlwaysSuccess/>
+  </BehaviorTree>
+</root>

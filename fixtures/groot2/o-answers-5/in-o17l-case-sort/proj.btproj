@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" project_name="O17L">
+  <include path="tree.xml"/>
+  <TreeNodesModel>
+    <Action ID="abc" editable="true"/>
+    <Action ID="Abc" editable="true"/>
+    <Action ID="ABC" editable="true"/>
+    <Action ID="aBc" editable="true"/>
+  </TreeNodesModel>
+</root>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="Main">
+    <Sequence>
+      <Action ID="UsedModel"/>
+      <SubTree ID="Sub"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Sub">
+    <AlwaysSuccess/>
+  </BehaviorTree>
+</root>

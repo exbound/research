@@ -484,6 +484,9 @@ fixture-file evidence:
 - **O-4 (include rewriting) answered:** every include is **always**
   flattened to its bare basename, destination-independent — refining
   the G-1 finding, which had only seen same-directory includes.
+  *(This is the export dialog's behaviour; the save-project dialog
+  repoints includes destination-relative instead. See the fifth
+  set's O-18c.)*
 - **O-5 (single-tree save-as) answered:** a standalone tree saves as a
   **bare tree file** (filename preserved, BehaviorTree ID preserved,
   no project wrapper) — the "wrapper" behavior of G-1 applied to
@@ -500,7 +503,9 @@ fixture-file evidence:
 - **O-8 (unmodified save) answered — premise overturned:** the
   per-file Save route rewrites the tree file **unconditionally**
   (an unmodified tree is still rewritten to canonical form); the
-  project file is **never** written in place — only by Export.
+  project file is **never** written in place — only by Export
+  (later sets also found a save-project dialog that writes it; see
+  the fifth set's O-18c).
   Ctrl+S is unbound.
 - **O-9 (awkward XML) answered:** the reference is a **normalizing
   writer** — none of the tested lexical properties (quoting,
@@ -534,8 +539,9 @@ hash manifest — is published at
 [`fixtures/groot2/o-answers-2/`](../fixtures/groot2/o-answers-2/)
 with the capture protocol; the findings record — each answer with
 its file-and-hash evidence, the exporter file-copy finding
-(NEEDS-MEASUREMENT — the recorded sessions disagree on it, with
-the first set's O-4 as the counter-example), and the recorded
+(NEEDS-MEASUREMENT at the time — the recorded sessions disagreed on
+it, with the first set's O-4 as the counter-example; answered by the
+fifth set's O-18c: the sessions used two different dialogs), and the recorded
 load-refusal behaviors — is at
 [`groot2-o-answers-2.md`](groot2-o-answers-2.md).
 
@@ -573,6 +579,10 @@ with the capture protocol; the findings record is at
   question** (the sessions differ at least in the include
   forms — parent-relative, absolute, deep subdirectory — with dirty
   state and the pre-filled destination as additional candidates).
+  *(Answered by the fifth set's O-18c: this set's writes went
+  through the reference's save-project dialog, which this summary
+  calls the export dialog; the first set's O-4 went through the
+  export dialog, which copies the included files.)*
 - **Duplicate model declarations are legal and silent.** A project
   and an included tree whose model blocks carry the **byte-identical**
   entry load with no dialog or warning; the entry shows once in the
@@ -837,11 +847,93 @@ all four include forms (subdirectory, parent-relative, deep-nested,
 absolute), exported unmodified into a fresh directory, produced
 proj.btproj only — as did the no-absolute and no-parent variants and
 the two-include control. The spec's exporter rule for unmodified
-trees is established. The first session's copy-and-flatten is a
-**hypothesis** narrowed to: all-trees-dirty simultaneously, the
-pre-filled destination, or the last-saved association. The written
+trees is established. *(Corrected by the fifth set's O-18c: these
+writes went through the save-project dialog, so this is the rule for
+saving a project to a new path. The export dialog copies the
+included files, which answers the first session's copy-and-flatten,
+listed here at the time as a hypothesis.)* The written
 includes are destination-relative, subdirectory paths preserved;
 ascending on the written path in three of four outputs (the fourth
 consistent with ascending on the resolved absolute path — a
 hypothesis). See [`groot2-o-answers-4.md`](groot2-o-answers-4.md).
 
+
+### O-answers, fifth set — O-17: the thirteen writer edge cases (2026-12-03)
+
+The fifth session on Groot2 v1.10.0 PRO answered **O-17** — the
+thirteen writer edge questions (a)–(m) of the implementation spec's
+§7 — measured on self-authored BT.CPP v4-dialect inputs (the (h)
+input is v3). The fixture set — thirteen inputs, the reference
+application's own written outputs for each, four
+minimally-corrected copies of the inputs the reference refused to
+load, a quarantine of three pre-filled-destination exports, and a
+full hash manifest — is published at
+[`fixtures/groot2/o-answers-5/`](../fixtures/groot2/o-answers-5/)
+with the capture protocol; the findings record, each answer with its
+file-and-hash evidence, is at
+[`groot2-o-answers-5.md`](groot2-o-answers-5.md).
+
+- **(a) built-in port emission** — the every-declared-port rule
+  **extends to built-ins**; unset built-in ports are written empty
+  (`msec=""`), except that a port declaring a `default` was omitted
+  when unset (see (e)); `_autoremap` is preserved byte-for-byte; the writer
+  adds `BTCPP_version` to the root (2-attribute root wraps).
+- **(b) explicit `<Action ID=…>` form and reserved attributes** —
+  **load refuses** when the `ID` names an **undeclared** model (the
+  line also carried `name`): the element name `Action` is read as an
+  undeclared node type, and the Model Importer offer never
+  converges. Naming a declared model, the form loads (see (f)). The corrected copy's per-file save shows the reserved
+  attributes (`_skipIf`, `_successIf`, `_onSuccess`, `_post`) are
+  preserved byte-for-byte, `name`/port order is respected, and
+  `target` on a `SubTree` is preserved on the node with **no
+  remapping row** created.
+- **(c) non-spec root attributes** — `main_tree_to_execute` is
+  preserved after the stamp; the **unknown** `foo="bar"` is
+  **dropped**.
+- **(d) `<include>` in a tree file** — the include line is
+  **preserved in place** (before the `<BehaviorTree>`, path not
+  rewritten, blank line before the tree body); the included file's
+  content is not inlined.
+- **(e) port `default` and model description** — `default="1"` is
+  **preserved** (written after `name` on the same line); the model's
+  `<description>` is **dropped**. The export also wrote a
+  normalized tree copy beside the project file, as did every export
+  in this set whose output can be told apart from a per-file save.
+  **O-18c:** this set used the reference's export dialog, which says
+  it copies the included files; the second to fourth sets' "exports"
+  went through a different save-project dialog, which writes only
+  the project file into the destination. That also accounts for the first session's
+  copy-and-flatten. Open: which project-row icon opens which
+  dialog.
+- **(f) model selection** — the explicit form is **normalized on
+  write** to the plain element-name form (with the every-declared-port
+  rule applied); the declared `<SubTree ID="Sub"/>` model row does
+  **not** land in the saved tree's block.
+- **(g) one long attribute value** — a tag with exactly one
+  attribute **stays on one line** whatever the value length
+  (~143-char `Script` tag confirmed).
+- **(h) V3 importer defaults and built-in set** — a `<Decorator>`
+  without `ID` is refused at load; the importer creates
+  `<Action ID="…" editable="true">` models with untyped input ports
+  in source order (zero-attribute node → self-closing model);
+  `Decorator`-kind offers default the Type to Decorator with empty
+  ports. The v3 built-in set differs from v4's (no `Sleep` or
+  `Script` under Action). No `BTCPP_version` stamp on v3 saves.
+- **(i) declared model agreeing with a built-in** — refused at open
+  (a dialog says the built-in cannot be overridden), project still loads, declaration is **dropped**; the
+  written model block is empty.
+- **(j) out-of-order ports and `name`** — the writer **reorders**:
+  `name` first, then ports in **model declaration order**, not
+  source order.
+- **(k) attribute not a port of a declared model** — **load
+  refuses** (the dialog says the attribute matches none of the
+  model's ports) and the load **aborts**; a non-port attribute can never be written.
+- **(l) model-block sort key for case-differing IDs** — **narrowed**:
+  the written order matches byte order and refutes source order and a
+  case-insensitive stable sort, but all four IDs fold to one key, so a
+  case-insensitive sort with a byte tie-break is not excluded. Models
+  `a` and `B` would separate them.
+- **(m) `output_port` and `inout_port` rows** — serialized **exactly
+  like `input_port` rows**: element name + `name`, untyped, in
+  declaration order, no extra attributes. (Declaration order and
+  grouping by kind coincide in this input.)

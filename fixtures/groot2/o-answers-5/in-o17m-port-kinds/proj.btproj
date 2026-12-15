@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" project_name="O17M">
+  <include path="tree.xml"/>
+  <TreeNodesModel>
+    <Action ID="TriPort" editable="true">
+      <input_port name="inn"/>
+      <output_port name="out"/>
+      <inout_port name="mid"/>
+    </Action>
+  </TreeNodesModel>
+</root>

@@ -113,7 +113,8 @@ Input: `in-o11-collide/` (as-authored; `b/tree.xml` refused — an
 [`out-o11/proj.btproj`](../fixtures/groot2/o-answers-2/out-o11/proj.btproj)
 (hash `3ef5f163…`).
 
-**A basename collision is not possible through the export flow.**
+**A basename collision is not possible through the export flow**
+(the save-project dialog; see the O-18c note below).
 Measured across three exports (both trees unmodified; the `TreeA`
 node modified in-canvas; and with `a/`/`b/` subdirectories
 **pre-created** in the destination):
@@ -142,6 +143,14 @@ modified tree is written back to its source. The two-include
 same-basename case therefore cannot clobber. The exporter wrote the
 project file only in this session; see the file-copy section for the
 open measurement.
+
+*(Scoped by the fifth set's O-18c in
+[`groot2-o-answers-5.md`](groot2-o-answers-5.md): this session's
+writes went through the reference's save-project dialog, so this
+answer, including "cannot clobber", holds for that dialog only. The
+export dialog copies each included file into the destination under a
+basename and says it overwrites same-name files; whether two
+same-basename includes collide through it is **unmeasured**.)*
 
 ---
 
@@ -405,14 +414,21 @@ across a project close/open within one reference session). What
 differs is whether copies are written at all.
 
 **Candidate variables (unmeasured):** the export dialog's **per-row
-tick state** (the first session's log records the dialog showing a
-checked box per modified include; this session's rows were not
-ticked); whether the trees had been **opened or modified** before
-the export; and the dialog's **pre-filled destination**. O-4 stands
+tick state** (only the modified row in O-11's second export was
+ticked, and that tree was saved in place); whether the trees had
+been **opened or modified** before the export; and the dialog's **pre-filled destination**. O-4 stands
 as the counter-example; a controlled measurement — same project,
 rows ticked versus unticked — would settle it. **Until then the
 exporter rule does not unblock the spec's project-write section
 (§3.3)** beyond the path-rewriting behavior above.
+
+*(Corrected by the fifth set's O-18c in
+[`groot2-o-answers-5.md`](groot2-o-answers-5.md): this set's
+exports went through the reference's **save-project**
+dialog, which writes only the project file into the destination. The
+reference's **export** dialog,
+used by the first and fifth sessions, copies the included files into
+the destination by design, so the copy-and-flatten is answered.)*
 
 ---
 

@@ -23,6 +23,14 @@ behavior measured alongside it.
 
 ## O-18 — the export dialog's Save column: **ESTABLISHED**; the file-copy question: **OPEN**
 
+*(Corrected by the fifth set's O-18c in
+[`groot2-o-answers-5.md`](groot2-o-answers-5.md): the dialog this
+set calls the export dialog is the reference's **save-project**
+dialog, which writes only the project file into the destination. The
+reference's **export** dialog,
+used by the first and fifth sessions, copies the included files into
+the destination by design, so the copy-and-flatten is answered.)*
+
 **Question** (spec §3.3; carried open by the second set): the two
 prior recorded sessions disagree on what a project export writes —
 one copied all trees into the destination, the other wrote only the
@@ -119,9 +127,11 @@ result (a fresh destination, all trees copied, basenames). The
 deciding experiment (O-18b) re-runs the first set's O-4 fixture
 unmodified into a fresh directory, then with the absolute include
 removed, then with the parent-relative include removed.
-*(Answered in
-[`groot2-o-answers-4.md`](groot2-o-answers-4.md): no include form
-triggered it; every variant exported project-file-only.)*
+*(O-18b, run in
+[`groot2-o-answers-4.md`](groot2-o-answers-4.md), ruled out the
+include forms: every variant wrote the project file only. The copy
+itself is answered by the fifth set's O-18c: it is the export
+dialog's behaviour, and this set used the save-project dialog.)*
 
 **Answer 5 — the dialog's structure (as observed, all four exports):**
 
@@ -205,10 +215,14 @@ project-declared model the tree lacks was not tested).
 - **Still open from the earlier sets:** O-3 (V3 `TreeNodesModel`
   rule, deferred to the later editing milestone), O-7 (reconnect
   back-off, non-blocking timing property). O-18b has since been
-  answered (next bullet); the copy-and-flatten trigger stays open.
+  answered (next bullet), and the copy-and-flatten by the fifth
+  set's O-18c.
 - **Forward pointer:** O-18b is answered in
   [`groot2-o-answers-4.md`](groot2-o-answers-4.md). No include form
-  reproduced the copy-and-flatten, so what triggered it is still open.
+  reproduced the copy-and-flatten. The fifth set's O-18c
+  ([`groot2-o-answers-5.md`](groot2-o-answers-5.md)) answers it: the
+  copy is the export dialog's, and this set used the save-project
+  dialog.
 
 ---
 
